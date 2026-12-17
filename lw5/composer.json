@@ -1,0 +1,16 @@
+{
+    "name": "acer/lw5",
+    "type": "project",
+    "autoload": {
+        "psr-4": {
+            "Acer\\Lw5\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Mihail Popenov",
+            "email": "popenovmihailwrk12@gmail.com"
+        }
+    ],
+    "require": {}
+}
