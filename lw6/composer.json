@@ -1,0 +1,15 @@
+{
+    "name": "student/lw6",
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Mihail Popenov",
+            "email": "popenovmihailwrk12@gmail.com"
+        }
+    ],
+    "require": {}
+}
