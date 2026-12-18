@@ -1,0 +1,74 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Книжный магазин (MySQL){% endblock %}
+
+{% block body %}
+<div style="font-family: Arial, sans-serif; max-width: 900px; margin: 20px auto; padding: 0 15px;">
+    <h1>Панель владельца книжного магазина</h1>
+
+    {% if customersStats is empty %}
+        <p style="background: #fff3cd; padding: 12px; border: 1px solid #ffeeba;">
+            База данных пока пуста. <a href="{{ path('book_shop_seed') }}">Нажмите сюда, чтобы заполнить её тестовыми данными</a>.
+        </p>
+    {% endif %}
+
+    <h2>1. Покупатели и количество покупок</h2>
+    <table border="1" cellpadding="8" cellspacing="0" width="100%">
+        <tr>
+            <th>Имя</th>
+            <th>Email</th>
+            <th>Количество заказов</th>
+        </tr>
+        {% for item in customersStats %}
+            <tr>
+                <td>{{ item.customer.name }}</td>
+                <td>{{ item.customer.email }}</td>
+                <td>{{ item.ordersCount }}</td>
+            </tr>
+        {% endfor %}
+    </table>
+
+    <h2>2. Список заказов и сумма каждого заказа</h2>
+    <table border="1" cellpadding="8" cellspacing="0" width="100%">
+        <tr>
+            <th>ID заказа</th>
+            <th>Покупатель</th>
+            <th>Купленные книги</th>
+            <th>Сумма заказа</th>
+        </tr>
+        {% for order in orders %}
+            <tr>
+                <td>#{{ order.id }}</td>
+                <td>{{ order.customer.name }}</td>
+                <td>
+                    {% for book in order.books %}
+                        {{ book.title }} ({{ book.price }} руб.){% if not loop.last %}, {% endif %}
+                    {% endfor %}
+                </td>
+                <td><strong>{{ order.totalPrice }} руб.</strong></td>
+            </tr>
+        {% endfor %}
+    </table>
+
+    <h2>3. Топ-3 самых прибыльных клиента</h2>
+    <ol>
+        {% for item in topCustomers %}
+            <li>
+                <strong>{{ item.customer.name }}</strong> ({{ item.customer.email }}) — потратил(а) <strong>{{ item.totalSpent }} руб.</strong>
+            </li>
+        {% endfor %}
+    </ol>
+
+    <h2>4. Средний чек магазина</h2>
+    <p>В среднем один заказ оформляют на сумму: <strong>{{ averageOrder }} руб.</strong></p>
+
+    <h2>5. Самая дорогая книга («Золотой том»)</h2>
+    {% if mostExpensiveBook %}
+        <p>
+            <strong>{{ mostExpensiveBook.title }}</strong> — цена: <strong>{{ mostExpensiveBook.price }} руб.</strong>
+        </p>
+    {% else %}
+        <p>Книг пока нет.</p>
+    {% endif %}
+</div>
+{% endblock %}
