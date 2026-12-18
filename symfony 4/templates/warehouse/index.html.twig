@@ -1,0 +1,81 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Учёт товаров и складов{% endblock %}
+
+{% block body %}
+<div style="font-family: Arial, sans-serif; max-width: 950px; margin: 20px auto; padding: 0 15px;">
+    <h1>Система учёта складов и товаров</h1>
+
+    {% for message in app.flashes('success') %}
+        <div style="background: #d4edda; color: #155724; padding: 10px; margin-bottom: 15px; border-radius: 4px;">
+            {{ message }}
+        </div>
+    {% endfor %}
+
+    <h2>1. Склады и количество продуктов на них</h2>
+    <table border="1" cellpadding="8" cellspacing="0" width="100%">
+        <thead style="background: #f2f2f2;">
+            <tr>
+                <th>Название склада</th>
+                <th>Адрес</th>
+                <th>Количество продуктов</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for warehouse in warehouses %}
+                <tr>
+                    <td>{{ warehouse.name }}</td>
+                    <td>{{ warehouse.address }}</td>
+                    <td><strong>{{ warehouse.products|length }} шт.</strong></td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="3">Складов пока нет.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>2. Все товары и склад хранения</h2>
+    <table border="1" cellpadding="8" cellspacing="0" width="100%">
+        <thead style="background: #f2f2f2;">
+            <tr>
+                <th>Название</th>
+                <th>Описание</th>
+                <th>Цена</th>
+                <th>Вес</th>
+                <th>Склад хранения</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+                <tr>
+                    <td>{{ product.title }}</td>
+                    <td>{{ product.description }}</td>
+                    <td>{{ product.price }} руб.</td>
+                    <td>{{ product.weight }} кг</td>
+                    <td><strong>{{ product.warehouse.name }}</strong> ({{ product.warehouse.address }})</td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="5">Товаров пока нет.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>3. Добавить новый продукт на склад</h2>
+    <div style="background: #f9f9f9; padding: 15px; border: 1px solid #ddd; border-radius: 5px;">
+        {{ form_start(form) }}
+            <div style="margin-bottom: 10px;">{{ form_row(form.title) }}</div>
+            <div style="margin-bottom: 10px;">{{ form_row(form.description) }}</div>
+            <div style="margin-bottom: 10px;">{{ form_row(form.price) }}</div>
+            <div style="margin-bottom: 10px;">{{ form_row(form.weight) }}</div>
+            <div style="margin-bottom: 10px;">{{ form_row(form.warehouse) }}</div>
+            <button type="submit" style="padding: 8px 16px; background: #007bff; color: #fff; border: none; border-radius: 4px; cursor: pointer;">
+                Добавить на склад
+            </button>
+        {{ form_end(form) }}
+    </div>
+</div>
+{% endblock %}
