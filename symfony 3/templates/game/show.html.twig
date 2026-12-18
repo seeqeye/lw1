@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ game.title }}{% endblock %}
+
+{% block body %}
+    <h1>{{ game.title }}</h1>
+
+    {% if game.imageName %}
+        <p><img src="{{ asset('uploads/games/' ~ game.imageName) }}" width="250" alt="cover"></p>
+    {% endif %}
+
+    <p><strong>Жанр:</strong> {{ game.genre.name }}</p>
+    <p><strong>Платформа:</strong> {{ game.platform.name }}</p>
+    <p><strong>Год выхода:</strong> {{ game.releaseYear }}</p>
+    <p><strong>Оценка:</strong> {{ game.rating }} / 10</p>
+    <p><strong>Описание:</strong> {{ game.description }}</p>
+    <p><small>Создано: {{ game.createdAt|date('d.m.Y H:i') }} | Обновлено: {{ game.updatedAt|date('d.m.Y H:i') }}</small></p>
+
+    <a class="btn" href="{{ path('game_index') }}">Назад к списку</a>
+{% endblock %}

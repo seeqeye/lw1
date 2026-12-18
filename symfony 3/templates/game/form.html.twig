@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ pageTitle }}{% endblock %}
+
+{% block body %}
+    <h1>{{ pageTitle }}</h1>
+
+    {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
+        {{ form_widget(form) }}
+        <button class="btn" type="submit">Сохранить</button>
+        <a href="{{ path('game_index') }}" style="margin-left: 10px;">Назад к списку</a>
+    {{ form_end(form) }}
+{% endblock %}
